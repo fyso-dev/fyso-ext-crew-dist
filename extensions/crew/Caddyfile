@@ -1,0 +1,6 @@
+# Crew's own site (decision 1): the project's web login, then the extension's private socket.
+# Crew admits only administrators; it listens on no TCP port.
+http://crew.{$FYSO_WEB_DOMAIN}:{$FYSO_HTTP_PORT} {
+	import fyso_login
+	import fyso_ext_upstream crew
+}

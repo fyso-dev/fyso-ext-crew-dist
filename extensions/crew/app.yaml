@@ -1,0 +1,5 @@
+id: crew
+name: {es: Crew, en: Crew}
+description: {es: Flujos de trabajo de agentes con revisión y QA, en: Agent workflows with review and QA}
+icon: users
+url: http://crew.${FYSO_WEB_DOMAIN}:${FYSO_HTTP_PORT}
