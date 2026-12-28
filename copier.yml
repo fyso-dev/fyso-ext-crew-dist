@@ -1,0 +1,60 @@
+_min_copier_version: "9.19.1"
+_answers_file: .copier-answers.ext-crew.yml
+_templates_suffix: .slotjinja
+
+crew_admin_users:
+  type: str
+  default: ""
+  help: >-
+    Crew administrators: exact login names, comma-separated. Empty means the project's administrator.
+  validator: >-
+    {% if crew_admin_users and not (crew_admin_users | regex_search('^[A-Za-z0-9._@+-]+(,[A-Za-z0-9._@+-]+)*$')) %}
+    Use login names of letters, digits and . _ @ + - separated by commas, without spaces.
+    {% elif crew_admin_users and (crew_admin_users.split(',') | unique | list | length) != (crew_admin_users.split(',') | length) %}
+    Name each administrator once.
+    {% endif %}
+
+crew_admin_group:
+  type: str
+  default: ""
+  help: >-
+    One group whose members also administer Crew. Needs a login that sends groups; the project's local
+    login sends none.
+  validator: >-
+    {% if crew_admin_group and not (crew_admin_group | regex_search('^[A-Za-z0-9._@+:/-]+$')) %}
+    Use one group name of letters, digits and . _ @ + : / -, without spaces or commas.
+    {% endif %}
+
+crew_browser_approvals:
+  type: bool
+  default: false
+  help: >-
+    Allow approvals in the browser? Risk: every process of the user that runs this project, agents that
+    Crew launches included, can open Crew's socket, send any identity and approve its own request.
+    Enable only if all of them are trusted with your decisions. Without it, only actions proposed by
+    agents can be decided, in your terminal; flow approvals and board decisions need this option.
+
+crew_agent_commands:
+  type: str
+  default: ""
+  help: >-
+    Commands that Crew's flow stage agents may run, as comma-separated prefixes, for example
+    node --test,npm test. Empty: none, so they cannot run tests. Risk: a test command runs code the
+    agent wrote, with everything the user that runs this project can do.
+  validator: >-
+    {% if crew_agent_commands | regex_search('[^A-Za-z0-9._/:=@+ ,-]') %}
+    Use command prefixes of letters, digits, spaces and . _ / : = @ + - separated by commas.
+    {% endif %}
+
+_exclude:
+  - "copier.yml"
+  - "/README.md"
+  - ".git"
+  - ".DS_Store"
+  - "/docs"
+  - "/scripts"
+  - "/tests"
+  - "/AGENTS.md"
+  - "/CLAUDE.md"
+  - "/.crew*"
+  - "/.gitignore"

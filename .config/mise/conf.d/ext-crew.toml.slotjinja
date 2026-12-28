@@ -1,0 +1,23 @@
+# Crew (extensions/crew). Change these with: mise run ext:update crew -- -d crew_admin_users=<names>
+[env]
+# false unsets a variable a caller still carries from the previous answer, as `mise run ext:update` does.
+{% if crew_admin_users %}FYSO_EXT_CREW_ADMIN_USERS = {{ crew_admin_users | tojson }}
+{% else %}FYSO_EXT_CREW_ADMIN_USERS = false
+{% endif %}{% if crew_admin_group %}FYSO_EXT_CREW_ADMIN_GROUP = {{ crew_admin_group | tojson }}
+{% else %}FYSO_EXT_CREW_ADMIN_GROUP = false
+{% endif %}{% if crew_browser_approvals %}FYSO_EXT_CREW_APPROVALS = "1"
+{% else %}FYSO_EXT_CREW_APPROVALS = false
+{% endif %}{% if crew_agent_commands %}FYSO_EXT_CREW_AGENT_COMMANDS = {{ crew_agent_commands | tojson }}
+{% else %}FYSO_EXT_CREW_AGENT_COMMANDS = false
+{% endif %}
+[tasks."crew:doctor"]
+description = "Check Crew"
+run = "framework/scripts/run-ext.sh crew -- node extensions/crew/doctor.cjs"
+
+[tasks."crew:sync-roles"]
+description = "Import the Crew department's bots as Crew roles"
+run = "framework/scripts/run-ext.sh crew -- node extensions/crew/connect.cjs"
+
+[tasks."crew:audit"]
+description = "Check the project and record Crew's latest audit"
+run = "framework/scripts/run-ext.sh crew -- node extensions/crew/audit.cjs"

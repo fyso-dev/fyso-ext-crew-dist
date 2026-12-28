@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "crew": {
+      "type": "stdio",
+      "command": "framework/scripts/run-ext.sh",
+      "args": ["crew", "--", "node", "extensions/crew/mcp.cjs"]
+    }
+  }
+}

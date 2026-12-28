@@ -1,0 +1,15 @@
+version: "0.5"
+processes:
+  ext-crew:
+    command: framework/scripts/run-ext.sh crew -- node extensions/crew/start.cjs
+    readiness_probe:
+      exec:
+        command: framework/scripts/run-ext.sh crew -- node extensions/crew/doctor.cjs ready
+      initial_delay_seconds: 2
+      period_seconds: 5
+      timeout_seconds: 15
+      failure_threshold: 12
+    # A failed probe or a dependency restart stops the process: always start it again.
+    availability:
+      restart: always
+      backoff_seconds: 3
