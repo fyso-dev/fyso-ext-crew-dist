@@ -36,3 +36,7 @@ node "$crew" actions list
 ## Versions
 
 The `v0.1.0` tag identifies the Fyso extension. It bundles Crew runtime `0.5.2`. The public package edits documentation only. The commit in [the runtime manifest](extensions/crew/vendor/crew.json) identifies the source revision, and the SHA-256 identifies the exact bundled archive.
+
+## v0.1.1
+
+Open **Primeros pasos** from the Crew sidebar or an empty **Sesiones** view. The guide shows where to enable the skill, how to prepare a first request from an idea or ticket, what repository details to include, and where to check the resulting flow. Existing Fyso projects can update Crew under **Apps → Extensiones**.
